@@ -1,0 +1,70 @@
+<form [formGroup]="form" class="user-form" (ngSubmit)="onSubmit()">
+  <h2>{{ user ? "Editar usuário" : "Adicionar novo usuário" }}</h2>
+
+  <div class="field-row">
+    <label class="field-block">
+      <span>Usuário (e-mail) *</span>
+      <input formControlName="email" placeholder="email@exemplo.com" />
+      <span class="error" *ngIf="email.invalid && (email.dirty || email.touched)">
+        {{ getEmailError() }}
+      </span>
+    </label>
+  </div>
+
+  <div class="field-row">
+    <label class="field-block">
+      <span>Nome completo *</span>
+      <input formControlName="name" placeholder="Nome completo" />
+      <span class="error" *ngIf="name.invalid && (name.dirty || name.touched)">
+        {{ getNameError() }}
+      </span>
+    </label>
+  </div>
+
+  <div class="field-row two-columns">
+    <label>
+      <span>CPF *</span>
+      <input formControlName="cpf" placeholder="123.456.789-10" class="cpf-input" />
+      <span class="error" *ngIf="cpf.invalid && (cpf.dirty || cpf.touched)">
+        {{ getCpfError() }}
+      </span>
+    </label>
+
+    <div>
+      <label>
+        <span>Número do telefone *</span>
+        <input formControlName="phone" placeholder="+55 (11) 99999-9999" />
+        <span class="error" *ngIf="phone.invalid && (phone.dirty || phone.touched)">
+          {{ getPhoneError() }}
+        </span>
+      </label>
+
+      
+    </div>
+    <label>
+      <span>&nbsp;</span>
+      <select formControlName="phoneType">
+      
+        <option *ngFor="let option of phoneTypes" [value]="option">
+          {{ option }}
+        </option>
+      </select>
+      <span class="error" *ngIf="
+                    phoneType.invalid && (phoneType.dirty || phoneType.touched)
+                  ">
+        Selecione o tipo de telefone.
+      </span>
+    </label>
+  </div>
+
+  <p class="info-text">
+    O usuário receberá uma senha provisória para acesso ao sistema por SMS.
+  </p>
+
+  <div class="actions">
+    <button type="button" class="secondary" (click)="cancel.emit()">
+      Cancelar
+    </button>
+    <button type="submit" [disabled]="form.invalid">Salvar</button>
+  </div>
+</form>

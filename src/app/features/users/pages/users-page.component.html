@@ -1,0 +1,79 @@
+<section class="users-page">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-button" type="button" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <span class="topbar-title">USUÁRIOS</span>
+        </div>
+
+        <div class="topbar-search">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M21 21L16.5 16.5M19 11C19 15.4183 15.4183 19 11 19S3 15.4183 3 11 6.58172 3 11 3s8 3.58172 8 8z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <input [formControl]="searchControl" placeholder="Pesquisar..." />
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="content-header">
+            <h2>Usuários cadastrados</h2>
+        </div>
+
+        <div class="status-bar" *ngIf="isLoading$ | async">
+            Carregando usuários...
+        </div>
+        <div class="status-bar error" *ngIf="error$ | async as error">
+            {{ error }}
+        </div>
+
+        <div class="user-list" *ngIf="!(isLoading$ | async) && !(error$ | async)">
+            <article class="user-row" *ngFor="let user of filteredUsers$ | async; trackBy: trackById">
+                <div class="user-row-left">
+                    <svg class="avatar" width="5" height="5" viewBox="0 0 24 24" fill="#606060"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
+                            stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="user-infos">
+                        <p class="user-name">{{ user.name }}</p>
+                        <p class="user-email">{{ user.email }}</p>
+                    </div>
+                </div>
+                <button class="edit-icon" type="button" (click)="openModal(user)" aria-label="Editar usuário">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </article>
+        </div>
+
+        <div class="empty-state" *ngIf="
+            (filteredUsers$ | async)?.length === 0 && !(isLoading$ | async)
+          ">
+            Nenhum usuário encontrado.
+        </div>
+    </main>
+
+    <button class="fab" type="button" (click)="openModal()" aria-label="Adicionar usuário">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <div class="modal-backdrop" *ngIf="modalOpen" (click)="closeModal()">
+        <div class="modal-panel" (click)="$event.stopPropagation()">
+            <app-user-form [user]="selectedUser" (save)="saveUser($event)" (cancel)="closeModal()"></app-user-form>
+        </div>
+    </div>
+</section>

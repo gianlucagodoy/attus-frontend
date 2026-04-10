@@ -1,0 +1,256 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background: #e5e7eb;
+    color: #111827;
+    font-family: "Inter", sans-serif;
+}
+
+.users-page {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 10rem;
+    height: 3.5rem;
+    padding: 1rem 1.5rem;
+    background: #5e5e5e;
+    color: white;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.menu-button {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1rem;
+    height: 1rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.menu-button span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: white;
+}
+
+.topbar-title {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+}
+
+.topbar-search {
+    position: relative;
+    max-width: 360px;
+    width: 100%;
+}
+
+.topbar-search input {
+    width: 500px;
+    padding: 0.85rem 1rem 0.85rem 2.7rem;
+    border-radius: 0.2rem;
+    border: none;
+    background: rgba(255, 255, 255, 0.13);
+    color: white;
+    height: 35px;
+}
+
+.topbar-search input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.page-content {
+    padding: 1.5rem 1.5rem 4rem;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.content-header {
+    margin-bottom: 1rem;
+}
+
+.content-header h2 {
+    margin: 0;
+    margin-left: 3%;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #3e3e3e;
+}
+
+.status-bar {
+    margin: 1rem 0;
+    padding: 0.95rem 1rem;
+    border-radius: 0.75rem;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 0.95rem;
+    border: 1px solid #d1d5db;
+}
+
+.status-bar.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.user-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.user-row-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    color: #606060;
+    font-size: 1rem;
+}
+.user-infos{
+    display: flex;
+    width: 50vw;
+    margin-left: 5px;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+}
+
+.user-name {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.user-email {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.edit-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.edit-icon:hover {
+    background: #f9fafb;
+}
+
+.empty-state {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 0.75rem;
+    color: #6b7280;
+    text-align: center;
+}
+
+.fab {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    border: none;
+    background: #dc2626;
+    color: white;
+    font-size: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+}
+
+.fab:hover {
+    background: #b91c1c;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-panel {
+    width: min(900px, 100%);
+    background: white;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .topbar-search {
+        width: 100%;
+    }
+
+    .fab {
+        right: 1rem;
+        bottom: 1rem;
+    }
+}
+

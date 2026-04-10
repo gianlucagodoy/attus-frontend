@@ -1,0 +1,147 @@
+ .user-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.field-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.field-block {
+  display: grid;
+  gap: 0.5rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+input,
+select {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #d1d5db;
+  padding: 0.65rem 0;
+  background: transparent;
+  font-size: 1rem;
+  color: #111827;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-bottom-color: #2563eb;
+}
+
+select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #6b7280 50%),
+    linear-gradient(135deg, #6b7280 50%, transparent 50%);
+  background-position:
+    calc(100% - 1rem) center,
+    calc(100% - 0.5rem) center;
+  background-size:
+    8px 8px,
+    8px 8px;
+  background-repeat: no-repeat;
+  padding-right: 1.75rem;
+}
+
+.two-columns {
+  display: flex;
+  flex-direction: row;
+  gap: 5rem;
+}
+.cpf-input{
+  width: 400px;
+}
+
+
+.phone-group {
+  display: grid;
+  gap: 1rem;
+}
+
+.info-text {
+  margin: 0;
+  color: #7dc2f9;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+button {
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  padding: 0.85rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+button.secondary {
+  background: transparent;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+button.secondary:hover {
+  background: #f9fafb;
+}
+
+button:not(.secondary) {
+  background: #2563eb;
+  color: white;
+}
+
+button:not(.secondary):hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+  .cpf-input {
+    width: 100px;
+  }
+  
+}
+
